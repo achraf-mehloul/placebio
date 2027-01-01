@@ -10,9 +10,11 @@ const orderButton = cva(
   {
     variants: {
       variant: {
-        foil: "bg-foil-bright text-plum shadow-lift hover:-translate-y-0.5",
+        foil: "bg-foil-bright text-plum glass-rim hover:-translate-y-0.5",
         violet:
           "bg-primary text-primary-foreground shadow-lift transition duration-300 hover:-translate-y-0.5 hover:bg-foreground",
+        pearl:
+          "bg-pearl text-plum transition duration-300 hover:-translate-y-0.5 hover:bg-mint-light",
       },
       size: {
         sm: "h-11 px-5 text-sm",

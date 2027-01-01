@@ -8,34 +8,36 @@ import { cn } from "@/lib/utils";
 export function Steps() {
   return (
     <section id="order" className="bg-secondary">
-      <div className="mx-auto max-w-6xl px-5 py-16 lg:py-28">
-        <h2
-          data-reveal
-          className="text-3xl leading-snug font-extrabold sm:text-5xl sm:leading-[1.3] lg:text-center"
-        >
-          ثلاث خطوات بسيطة للطلب.
-        </h2>
+      <div className="glow-light">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:py-28">
+          <h2
+            data-reveal
+            className="text-3xl leading-snug font-extrabold sm:text-5xl sm:leading-[1.3] lg:text-center"
+          >
+            ثلاث خطوات بسيطة للطلب.
+          </h2>
 
-        <div data-reveal className="relative mt-12 lg:mt-20">
-          <JourneyPath />
-          <ol className="relative grid gap-12 lg:grid-cols-3 lg:gap-10">
-            <Step number={1} title="اضغط على زر الطلب">
-              أي زر «اطلب الآن» في هذه الصفحة يفتح محادثة واتساب مباشرة.
-            </Step>
-            <Step number={2} title="تواصل معنا عبر واتساب" className="lg:mt-24">
-              الرسالة مكتوبة وجاهزة، ما عليك إلا إرسالها.
-              <span className="mt-4 block rounded-3xl rounded-ss-md bg-card px-5 py-3.5 text-[0.95rem] text-foreground shadow-lift">
-                {ORDER_MESSAGE}
-              </span>
-            </Step>
-            <Step number={3} title="أكّد طلبك وانتظر التواصل معك">
-              نتفق معك على التوصيل والدفع داخل المحادثة نفسها.
-            </Step>
-          </ol>
-        </div>
+          <div data-reveal className="relative mt-12 lg:mt-20">
+            <JourneyPath />
+            <ol className="relative grid gap-12 lg:grid-cols-3 lg:gap-10">
+              <Step number={1} title="اضغط على زر الطلب">
+                أي زر «اطلب الآن» في هذه الصفحة يفتح محادثة واتساب مباشرة.
+              </Step>
+              <Step number={2} title="تواصل معنا عبر واتساب" className="lg:mt-24">
+                الرسالة مكتوبة وجاهزة، ما عليك إلا إرسالها.
+                <span className="mt-4 block rounded-3xl rounded-ss-md glass px-5 py-3.5 text-[0.95rem] text-foreground">
+                  {ORDER_MESSAGE}
+                </span>
+              </Step>
+              <Step number={3} title="أكّد طلبك وانتظر التواصل معك">
+                نتفق معك على التوصيل والدفع داخل المحادثة نفسها.
+              </Step>
+            </ol>
+          </div>
 
-        <div data-reveal className="mt-14 lg:mt-16 lg:text-center">
-          <OrderButton variant="violet" className="max-sm:w-full" />
+          <div data-reveal className="mt-14 lg:mt-16 lg:text-center">
+            <OrderButton variant="violet" className="max-sm:w-full" />
+          </div>
         </div>
       </div>
     </section>
@@ -52,7 +54,7 @@ function Step({ number, title, children, className }: StepProps) {
         className,
       )}
     >
-      <span className="relative grid size-20 place-items-center rounded-full bg-primary font-display text-3xl font-extrabold text-primary-foreground lg:mx-auto lg:size-28 lg:text-4xl">
+      <span className="relative grid size-20 place-items-center rounded-full bg-primary glass-rim font-display text-3xl font-extrabold text-primary-foreground lg:mx-auto lg:size-28 lg:text-4xl">
         <FoilArcs className="absolute inset-1" />
         {number}
       </span>

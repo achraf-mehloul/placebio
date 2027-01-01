@@ -2,7 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MINERALS, VITAMINS, type Nutrient } from "@/lib/product";
 
 const TAB =
-  "h-11 rounded-full px-6 font-display text-base font-semibold text-muted-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground";
+  "h-11 rounded-full px-6 font-display text-base font-semibold text-foreground/85 data-[state=active]:bg-pearl data-[state=active]:text-plum data-[state=active]:shadow-none";
 
 export function Composition() {
   return (
@@ -11,7 +11,7 @@ export function Composition() {
         <Tabs defaultValue="vitamins" dir="rtl">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <h3 className="text-2xl font-extrabold sm:text-4xl">التركيبة، رقمًا برقم</h3>
-            <TabsList className="h-auto self-start rounded-full bg-background/50 p-1">
+            <TabsList className="h-auto self-start rounded-full glass p-1">
               <TabsTrigger value="vitamins" className={TAB}>
                 الفيتامينات
               </TabsTrigger>

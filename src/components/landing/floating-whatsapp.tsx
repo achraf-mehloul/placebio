@@ -25,7 +25,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="اطلب عبر واتساب، يفتح في نافذة جديدة"
-      className="fixed end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-15 items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform duration-300 hover:scale-105 active:scale-95 lg:end-6 lg:bottom-6"
+      className="fixed end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-15 items-center rounded-full bg-whatsapp text-whatsapp-foreground glass-rim transition-transform duration-300 hover:scale-105 active:scale-95 lg:end-6 lg:bottom-6"
     >
       <span className="grid size-15 shrink-0 place-items-center">
         <WhatsAppIcon className="size-8" />

@@ -192,6 +192,13 @@
   );
   --lift: 0 24px 60px -28px oklch(0.25 0.1 310 / 45%);
 
+  /* Frosted glass: a tint, a lit rim and the blur behind it. */
+  --glass: linear-gradient(150deg, oklch(1 0 0 / 72%), oklch(1 0 0 / 38%));
+  --glass-solid: oklch(0.985 0.005 308);
+  --glass-rim:
+    inset 0 1px 0 oklch(1 0 0 / 95%), inset 0 0 0 1px oklch(1 0 0 / 60%),
+    0 0 0 1px oklch(0.38 0.14 309 / 7%);
+
   --background: var(--pearl);
   --foreground: oklch(0.25 0.075 311);
   --card: oklch(0.995 0.002 308);
@@ -215,6 +222,11 @@
 
 .dark {
   color-scheme: dark;
+  --glass: linear-gradient(150deg, oklch(0.42 0.1 309 / 46%), oklch(0.2 0.06 312 / 58%));
+  --glass-solid: oklch(0.27 0.07 311);
+  --glass-rim:
+    inset 0 1px 0 oklch(1 0 0 / 34%), inset 0 0 0 1px oklch(1 0 0 / 14%),
+    inset 0 -18px 32px -24px oklch(0.84 0.07 180 / 40%);
   --background: var(--plum);
   --foreground: oklch(0.975 0.008 308);
   --card: oklch(0.26 0.075 311);
@@ -293,6 +305,62 @@
 /* The sticker's violet panel: violet on one side falling into aubergine. */
 @utility bg-sticker {
   background-image: linear-gradient(100deg, var(--plum), oklch(0.29 0.09 310) 45%, var(--violet));
+}
+
+/* Frosted glass panel. Never nest one inside another: the inner one has nothing left to blur. */
+@utility glass {
+  background-image: var(--glass);
+  box-shadow: var(--glass-rim), var(--lift);
+  backdrop-filter: blur(18px) saturate(170%);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-solid);
+    backdrop-filter: none;
+  }
+}
+
+/* The header crosses light and dark sections, so its glass is tinted enough for white text on both. */
+@utility glass-bar {
+  background-color: oklch(0.25 0.085 311 / 76%);
+  box-shadow: var(--glass-rim), var(--lift);
+  backdrop-filter: blur(20px) saturate(180%);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-solid);
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-rim {
+  box-shadow:
+    inset 0 1.5px 0 oklch(1 0 0 / 55%),
+    inset 0 0 0 1px oklch(1 0 0 / 22%),
+    var(--lift);
+}
+
+/* Soft pools of the label's colours, so the glass above them has something to refract. */
+@utility glow-light {
+  background-image:
+    radial-gradient(closest-side, oklch(0.62 0.17 309 / 34%), transparent),
+    radial-gradient(closest-side, oklch(0.76 0.11 177 / 46%), transparent);
+  background-size:
+    46rem 42rem,
+    44rem 40rem;
+  background-position:
+    calc(50% + 22rem) 38%,
+    calc(50% - 24rem) 72%;
+  background-repeat: no-repeat;
+}
+
+@utility glow-dark {
+  background-image:
+    radial-gradient(closest-side, oklch(0.5 0.19 309 / 62%), transparent),
+    radial-gradient(closest-side, oklch(0.62 0.1 179 / 42%), transparent);
+  background-size:
+    48rem 44rem,
+    40rem 36rem;
+  background-position:
+    calc(50% + 24rem) 32%,
+    calc(50% + 2rem) 88%;
+  background-repeat: no-repeat;
 }
 
 @utility hero-fade {

@@ -15,7 +15,7 @@ export function Showcase() {
       <div className="bg-pearl">
         <FoilCurve to="plum" flip />
       </div>
-      <section id="showcase" className="overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-20">
+      <section id="showcase" className="glow-dark overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-20">
         <Gallery />
         <Film />
       </section>
@@ -66,14 +66,9 @@ function Gallery() {
 
   return (
     <div data-reveal>
-      <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-5">
-        <h2 className="text-3xl leading-snug font-extrabold sm:text-5xl sm:leading-[1.3]">
-          شاهده من كل زاوية.
-        </h2>
-        <div className="hidden gap-2 sm:flex">
-          <GalleryArrows active={active} show={show} />
-        </div>
-      </div>
+      <h2 className="mx-auto max-w-6xl px-5 text-3xl leading-snug font-extrabold sm:text-5xl sm:leading-[1.3]">
+        شاهده من كل زاوية.
+      </h2>
 
       <ul
         ref={track}
@@ -102,8 +97,10 @@ function Gallery() {
         ))}
       </ul>
 
-      <div className="mx-auto mt-4 flex max-w-6xl items-center justify-center gap-4 px-5">
-        <div className="flex gap-1" role="group" aria-label="اختر صورة">
+      {/* Rides over the lower edge of the current photo, which shows through the glass. */}
+      <div className="relative z-10 mx-auto -mt-20 mb-4 flex w-fit items-center rounded-full glass p-1.5">
+        <GalleryArrow direction="previous" active={active} show={show} />
+        <div className="flex" role="group" aria-label="اختر صورة">
           {GALLERY.map((photo, index) => (
             <button
               key={photo.src}
@@ -111,48 +108,45 @@ function Gallery() {
               onClick={() => show(index)}
               aria-label={`الصورة ${index + 1} من ${GALLERY.length}`}
               aria-current={index === active}
-              className="group grid h-8 place-items-center px-1"
+              className="group grid h-11 place-items-center px-1"
             >
               <span
                 className={cn(
-                  "h-1.5 rounded-full transition-all duration-500",
+                  "h-2 rounded-full transition-all duration-500",
                   index === active
-                    ? "bg-foil w-9"
-                    : "w-3 bg-foreground/35 group-hover:bg-foreground/60",
+                    ? "bg-foil w-7"
+                    : "w-2 bg-foreground/50 group-hover:bg-foreground/80",
                 )}
               />
             </button>
           ))}
         </div>
+        <GalleryArrow direction="next" active={active} show={show} />
       </div>
     </div>
   );
 }
 
-function GalleryArrows({ active, show }: { active: number; show: (index: number) => void }) {
+type GalleryArrowProps = {
+  direction: "previous" | "next";
+  active: number;
+  show: (index: number) => void;
+};
+
+function GalleryArrow({ direction, active, show }: GalleryArrowProps) {
+  const next = direction === "next";
+  const Icon = next ? ChevronLeft : ChevronRight;
   return (
-    <>
-      <Button
-        variant="outline"
-        size="icon"
-        className="size-12 rounded-full"
-        disabled={active === 0}
-        onClick={() => show(active - 1)}
-        aria-label="الصورة السابقة"
-      >
-        <ChevronRight className="size-5" />
-      </Button>
-      <Button
-        variant="outline"
-        size="icon"
-        className="size-12 rounded-full"
-        disabled={active === GALLERY.length - 1}
-        onClick={() => show(active + 1)}
-        aria-label="الصورة التالية"
-      >
-        <ChevronLeft className="size-5" />
-      </Button>
-    </>
+    <Button
+      variant="ghost"
+      size="icon"
+      className="size-11 rounded-full hover:bg-foreground/15 hover:text-foreground"
+      disabled={active === (next ? GALLERY.length - 1 : 0)}
+      onClick={() => show(active + (next ? 1 : -1))}
+      aria-label={next ? "الصورة التالية" : "الصورة السابقة"}
+    >
+      <Icon className="size-5" />
+    </Button>
   );
 }
 
@@ -189,10 +183,10 @@ function Film() {
               type="button"
               onClick={start}
               aria-label="شغّل الفيديو بالصوت"
-              className="group absolute inset-0 grid place-items-end justify-center bg-linear-to-t from-background/80 via-transparent to-transparent pb-8"
+              className="group absolute inset-0 grid place-items-end justify-center bg-linear-to-t from-background/50 via-transparent to-transparent pb-8"
             >
-              <span className="flex items-center gap-3 rounded-full bg-pearl py-2 ps-2 pe-6 font-display font-bold text-plum transition-transform duration-300 group-hover:scale-105">
-                <span className="grid size-12 place-items-center rounded-full bg-violet text-pearl">
+              <span className="flex items-center gap-3 glass rounded-full py-2 ps-2 pe-6 font-display font-bold text-foreground transition-transform duration-300 group-hover:scale-105">
+                <span className="grid size-12 place-items-center rounded-full bg-pearl text-plum">
                   <Play className="size-5 fill-current" />
                 </span>
                 شغّل الفيديو
