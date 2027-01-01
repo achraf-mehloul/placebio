@@ -70,9 +70,9 @@ export function Hero() {
             Placebio مكمّل غذائي بـ12 فيتامينًا و8 معادن، يدعم جسمك ويرافقك في رحلة التعافي إلى جانب
             المتابعة الطبية.
           </p>
-          <div className="mt-4 flex items-center justify-between gap-3 sm:mt-8 sm:justify-start sm:gap-8">
-            <Price className="text-[clamp(2.2rem,10.2vw,2.6rem)] sm:text-6xl" />
-            <OrderButton className="max-sm:flex-1 max-sm:gap-2 max-sm:px-3" />
+          <div className="mt-4 flex items-center justify-between gap-3 sm:mt-8 sm:justify-start sm:gap-8 lg:gap-5 xl:gap-8">
+            <Price className="text-[clamp(2.2rem,10.2vw,2.6rem)] sm:text-6xl lg:text-5xl xl:text-6xl" />
+            <OrderButton className="max-sm:flex-1 max-sm:gap-2 max-sm:px-3 lg:max-xl:px-6" />
           </div>
           <p className="mt-4 text-sm text-foreground/80 max-sm:pe-16">
             التوصيل والدفع نتفق عليهما معك مباشرة في محادثة واتساب.
