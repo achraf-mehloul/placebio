@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Images, logo, video and fonts live in `public/` and are referenced by path (`/images/...`), never through `.asset.json` pointers, Base64 or external URLs: the client requires local files.
+- Order links come only from `src/lib/order.ts`, and label facts only from `src/lib/product.ts`: one place to keep the number, price and figures correct.
