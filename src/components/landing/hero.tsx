@@ -89,7 +89,7 @@ export function Hero() {
         {playing ? <Pause className="size-4.5" /> : <Play className="size-4.5" />}
       </button>
 
-      <FoilCurve to="pearl" />
+      <FoilCurve to="page" />
     </section>
   );
 }

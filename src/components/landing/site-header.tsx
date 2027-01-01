@@ -1,5 +1,6 @@
 import { LogoDisc } from "@/components/landing/brand";
 import { OrderButton } from "@/components/landing/order-button";
+import { ThemeToggle } from "@/components/landing/theme-toggle";
 
 const LINKS = [
   { href: "#features", label: "المكوّنات" },
@@ -30,7 +31,10 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <OrderButton variant="pearl" size="sm" />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <OrderButton variant="pearl" size="sm" />
+        </div>
       </div>
     </header>
   );

@@ -128,6 +128,7 @@
   --color-plum: var(--plum);
   --color-violet: var(--violet);
   --color-pearl: var(--pearl);
+  --color-page: var(--page);
   --color-mint: var(--mint);
   --color-mint-light: var(--mint-light);
   --color-mint-deep: var(--mint-deep);
@@ -199,7 +200,9 @@
     inset 0 1px 0 oklch(1 0 0 / 95%), inset 0 0 0 1px oklch(1 0 0 / 60%),
     0 0 0 1px oklch(0.38 0.14 309 / 7%);
 
-  --background: var(--pearl);
+  /* The ground between the dark sections: pearl by day, deep aubergine in night mode. */
+  --page: var(--pearl);
+  --background: var(--page);
   --foreground: oklch(0.25 0.075 311);
   --card: oklch(0.995 0.002 308);
   --card-foreground: var(--foreground);
@@ -246,6 +249,13 @@
   --border: oklch(0.9 0.03 306 / 16%);
   --input: oklch(0.9 0.03 306 / 20%);
   --ring: var(--mint);
+}
+
+/* Night mode, set on <html> by the header button. Sections marked .dark keep their own plum ground. */
+html.dark {
+  --page: oklch(0.155 0.04 312);
+  --background: var(--page);
+  --secondary: oklch(0.215 0.06 311);
 }
 
 @layer base {

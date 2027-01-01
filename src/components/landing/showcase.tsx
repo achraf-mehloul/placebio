@@ -12,14 +12,14 @@ const FIRST_PHOTO = 2;
 export function Showcase() {
   return (
     <div className="dark bg-background text-foreground">
-      <div className="bg-pearl">
+      <div className="bg-page">
         <FoilCurve to="plum" flip />
       </div>
       <section id="showcase" className="glow-dark overflow-hidden pt-10 pb-16 lg:pt-14 lg:pb-20">
         <Gallery />
         <Film />
       </section>
-      <FoilCurve to="pearl" />
+      <FoilCurve to="page" />
     </div>
   );
 }

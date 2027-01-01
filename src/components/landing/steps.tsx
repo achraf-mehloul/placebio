@@ -72,18 +72,18 @@ function JourneyPath() {
     <>
       <span
         aria-hidden="true"
-        className="absolute inset-y-4 start-10 w-0 border-s-3 border-dotted border-mint-deep lg:hidden"
+        className="absolute inset-y-4 start-10 w-0 border-s-3 border-dotted border-mint-deep lg:hidden dark:border-mint"
       />
       <svg
         viewBox="0 0 1200 220"
         preserveAspectRatio="none"
         fill="none"
         aria-hidden="true"
-        className="journey-path absolute inset-x-0 top-0 hidden h-55 w-full lg:block"
+        className="journey-path absolute inset-x-0 top-0 hidden h-55 w-full text-mint-deep lg:block dark:text-mint"
       >
         <path
           d="M1200 20C1120 20 1060 56 1000 56C840 56 760 152 600 152C440 152 360 56 200 56C140 56 80 20 0 20"
-          stroke="var(--mint-deep)"
+          stroke="currentColor"
           strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray="0.1 15"

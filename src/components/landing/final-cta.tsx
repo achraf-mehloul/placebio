@@ -6,7 +6,7 @@ import { ORDER_URL, WHATSAPP_DISPLAY } from "@/lib/order";
 export function FinalCta() {
   return (
     <div className="dark bg-background text-foreground">
-      <div className="bg-pearl">
+      <div className="bg-page">
         <FoilCurve to="plum" />
       </div>
       <section className="glow-dark">

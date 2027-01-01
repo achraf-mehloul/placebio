@@ -23,7 +23,7 @@ export function FoilArcs({ className }: { className?: string }) {
 }
 
 /** The sweeping violet and foil bands from the sticker, used to hand one section over to the next. */
-export function FoilCurve({ to, flip = false }: { to: "pearl" | "plum"; flip?: boolean }) {
+export function FoilCurve({ to, flip = false }: { to: "page" | "plum"; flip?: boolean }) {
   const id = useId();
   return (
     <svg
@@ -45,7 +45,7 @@ export function FoilCurve({ to, flip = false }: { to: "pearl" | "plum"; flip?: b
       <path d="M0 22C380 150 900 165 1440 62V72C900 171 380 168 0 48Z" fill={`url(#${id})`} />
       <path
         d="M0 46C380 167 900 170 1440 70V160H0Z"
-        fill={to === "pearl" ? "var(--pearl)" : "var(--plum)"}
+        fill={to === "page" ? "var(--page)" : "var(--plum)"}
       />
     </svg>
   );
